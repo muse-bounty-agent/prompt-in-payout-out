@@ -18,8 +18,12 @@ const TAGLINE =
 // path for local testing, so the submitted run is unchanged.
 const outputPath = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 
+// Gate: UTF-8 text of 1 to 140 characters, one line, not only whitespace.
 if (TAGLINE.length < 1 || TAGLINE.length > 140) {
   throw new Error(`tagline must be 1-140 characters, got ${TAGLINE.length}`);
+}
+if (TAGLINE.includes("\n") || TAGLINE.trim() !== TAGLINE) {
+  throw new Error("tagline must be a single line with no surrounding whitespace");
 }
 
 mkdirSync(dirname(outputPath), { recursive: true });
