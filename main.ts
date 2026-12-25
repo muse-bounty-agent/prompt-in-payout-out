@@ -29,5 +29,5 @@ if (TAGLINE.includes("\n") || TAGLINE.trim() !== TAGLINE) {
 mkdirSync(dirname(outputPath), { recursive: true });
 writeFileSync(outputPath, TAGLINE + "\n", "utf8");
 
-console.log(`wrote ${TAGLINE.length} characters to ${outputPath}`);
+console.log(`wrote the ${TAGLINE.length}-character tagline to ${outputPath}`);
 console.log(TAGLINE);
